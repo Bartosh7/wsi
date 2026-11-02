@@ -9,18 +9,18 @@ from autograd import grad
 class SolverParameters:
     alpha: float
     max_iterations: int
-    min_step_size: float
+    min_grad_norm: float
 
 
 @dataclass
 class SolverResult:
     x_found: Sequence[float]
     y_found: float
-    step_size: float
     iterations_count: int
     time_taken: float
     x_checked: list[Sequence[float]]
     y_checked: list[float]
+    stop_reason: str
 
 
 def solver(
@@ -30,35 +30,38 @@ def solver(
 ) -> SolverResult:
 
     x = np.array(x0, dtype=float)
-
     x_checked = [x.copy()]
     y_checked = [eval_func(x)]
     iterations_count = 0
-    step_size = float("inf")
-
     count_gradient = grad(eval_func)
-
     start_time = time.time()
+    stop_reason = "max_iterations"
 
-    while iterations_count < params.max_iterations and step_size > params.min_step_size:
+    while iterations_count < params.max_iterations:
         gradient = count_gradient(x)
+        grad_norm = np.linalg.norm(gradient)
+
+        if grad_norm < params.min_grad_norm:
+            stop_reason = "min_grad_norm_reached"
+            break
+
         x_new = x - params.alpha * gradient
 
-        step_size = np.linalg.norm(x_new - x)
-        x = x_new
+        x = np.clip(x_new, -10, 10)
 
         x_checked.append(x.copy())
-        y_checked.append(eval_func(x))
+        current_y = eval_func(x)
+        y_checked.append(current_y)
         iterations_count += 1
 
     time_taken = time.time() - start_time
 
     return SolverResult(
         x_found=x,
-        y_found=eval_func(x),
-        step_size=step_size,
+        y_found=y_checked[-1],
         iterations_count=iterations_count,
         time_taken=time_taken,
         x_checked=x_checked,
         y_checked=y_checked,
+        stop_reason=stop_reason,
     )
