@@ -27,6 +27,7 @@ def solver(
     eval_func: Callable[[Sequence[float]], float],
     x0: Sequence[float],
     params: SolverParameters,
+    bounds: tuple[float, float] = (-10.0, 10.0)
 ) -> SolverResult:
 
     x = np.array(x0, dtype=float)
@@ -47,7 +48,7 @@ def solver(
 
         x_new = x - params.alpha * gradient
 
-        x = np.clip(x_new, -10, 10)
+        x = np.clip(x_new, bounds[0], bounds[1])
 
         x_checked.append(x.copy())
         current_y = eval_func(x)
