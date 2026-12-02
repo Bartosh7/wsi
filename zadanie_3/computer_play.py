@@ -8,7 +8,7 @@ from simulator import play_game
 
 
 def play_series(minimax_symbol, depth, opponent_constructor, num_games):
-    opponent_symbol = 'X' if minimax_symbol == 'O' else 'O'
+    opponent_symbol = "X" if minimax_symbol == "O" else "O"
     wins = 0
     draws = 0
     losses = 0
@@ -18,14 +18,14 @@ def play_series(minimax_symbol, depth, opponent_constructor, num_games):
         tested_minimax = MinimaxPlayer(minimax_symbol, max_depth=depth)
         opponent = opponent_constructor(opponent_symbol)
 
-        if minimax_symbol == 'O':
+        if minimax_symbol == "O":
             winner = play_game(tested_minimax, opponent, verbose=False)
         else:
             winner = play_game(opponent, tested_minimax, verbose=False)
 
         if winner == minimax_symbol:
             wins += 1
-        elif winner == 'DRAW':
+        elif winner == "DRAW":
             draws += 1
         else:
             losses += 1
@@ -40,14 +40,20 @@ def run_experiment(name, opponent_constructor, depths, games=100):
 
     print(f"\n*Kółko ZAWSZE zaczyna!*")
     print(f"\n=== {name} ({half_games} jako O + {half_games} jako X) ===")
-    print(f"{'d':<3} | {'Jako O (W/R/P)':<15} | {'Jako X (W/R/P)':<15} | {'Razem (W/R/P)':<15} | {'Węzły':<9} | {'Czas [s]'}")
+    print(
+        f"{'d':<3} | {'Jako O (W/R/P)':<15} | {'Jako X (W/R/P)':<15} | {'Razem (W/R/P)':<15} | {'Węzły':<9} | {'Czas [s]'}"
+    )
     print("-" * 76)
 
     results = []
     for depth in depths:
         start_time = time.time()
-        wins_o, draws_o, losses_o, nodes_o = play_series('O', depth, opponent_constructor, half_games)
-        wins_x, draws_x, losses_x, nodes_x = play_series('X', depth, opponent_constructor, half_games)
+        wins_o, draws_o, losses_o, nodes_o = play_series(
+            "O", depth, opponent_constructor, half_games
+        )
+        wins_x, draws_x, losses_x, nodes_x = play_series(
+            "X", depth, opponent_constructor, half_games
+        )
         elapsed_time = round(time.time() - start_time, 2)
 
         avg_nodes = round((nodes_o + nodes_x) / (half_games * 2), 1)
@@ -56,20 +62,28 @@ def run_experiment(name, opponent_constructor, depths, games=100):
         total_losses = losses_o + losses_x
 
         row = {
-            'test': name,
-            'd': depth,
-            'O_W': wins_o, 'O_R': draws_o, 'O_P': losses_o,
-            'X_W': wins_x, 'X_R': draws_x, 'X_P': losses_x,
-            'W': total_wins, 'R': total_draws, 'P': total_losses,
-            'wezly': avg_nodes,
-            'czas': elapsed_time
+            "test": name,
+            "d": depth,
+            "O_W": wins_o,
+            "O_R": draws_o,
+            "O_P": losses_o,
+            "X_W": wins_x,
+            "X_R": draws_x,
+            "X_P": losses_x,
+            "W": total_wins,
+            "R": total_draws,
+            "P": total_losses,
+            "wezly": avg_nodes,
+            "czas": elapsed_time,
         }
         results.append(row)
 
         col_o = f"{wins_o}/{draws_o}/{losses_o}"
         col_x = f"{wins_x}/{draws_x}/{losses_x}"
         col_all = f"{total_wins}/{total_draws}/{total_losses}"
-        print(f"{depth:<3} | {col_o:<15} | {col_x:<15} | {col_all:<15} | {avg_nodes:<9} | {elapsed_time}")
+        print(
+            f"{depth:<3} | {col_o:<15} | {col_x:<15} | {col_all:<15} | {avg_nodes:<9} | {elapsed_time}"
+        )
 
     return results
 
@@ -93,16 +107,22 @@ def main():
     if choice == "1":
         d_o = int(input("Głębokość O: "))
         d_x = int(input("Głębokość X: "))
-        play_game(MinimaxPlayer('O', d_o), MinimaxPlayer('X', d_x), verbose=True, delay=0.4)
+        play_game(
+            MinimaxPlayer("O", d_o), MinimaxPlayer("X", d_x), verbose=True, delay=0.4
+        )
         return
 
     games = int(input("Liczba gier testowych: "))
     results = []
 
     if choice in ("2", "4"):
-        results += run_experiment("Minimax vs Random", lambda s: RandomPlayer(s), depths, games)
+        results += run_experiment(
+            "Minimax vs Random", lambda s: RandomPlayer(s), depths, games
+        )
     if choice in ("3", "4"):
-        results += run_experiment("Minimax vs Minimax(9)", lambda s: MinimaxPlayer(s, 9), depths, games)
+        results += run_experiment(
+            "Minimax vs Minimax(9)", lambda s: MinimaxPlayer(s, 9), depths, games
+        )
 
     if results:
         save_csv(results)

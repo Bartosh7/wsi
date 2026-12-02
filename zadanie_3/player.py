@@ -2,6 +2,7 @@ import math
 import random
 from abc import ABC, abstractmethod
 
+
 class Player(ABC):
     def __init__(self, symbol):
         self.symbol = symbol
@@ -10,19 +11,16 @@ class Player(ABC):
     def choose_move(self, game):
         pass
 
+
 class MinimaxPlayer(Player):
 
-    CELL_WEIGHTS = [
-        3, 2, 3,
-        2, 4, 2,
-        3, 2, 3
-    ]
+    CELL_WEIGHTS = [3, 2, 3, 2, 4, 2, 3, 2, 3]
 
     def __init__(self, symbol, max_depth=9):
         super().__init__(symbol)
-        self.opponent = 'X' if symbol == 'O' else 'O' 
+        self.opponent = "X" if symbol == "O" else "O"
         self.max_depth = max_depth
-        self.nodes_visited = 0  
+        self.nodes_visited = 0
 
     def evaluate(self, game, depth_remaining):
         winner = game.get_winner()
@@ -46,26 +44,28 @@ class MinimaxPlayer(Player):
         if game.is_terminal() or depth == 0:
             return self.evaluate(game, depth)
 
-        if is_my_turn:  
+        if is_my_turn:
             best_val = -math.inf
             for move in game.get_available_moves():
                 val = self.minimax(game.make_move(move), depth - 1, is_my_turn=False)
                 best_val = max(best_val, val)
             return best_val
-        else:           
+        else:
             best_val = math.inf
             for move in game.get_available_moves():
                 val = self.minimax(game.make_move(move), depth - 1, is_my_turn=True)
                 best_val = min(best_val, val)
             return best_val
-        
+
     def choose_move(self, game):
         best_val = -math.inf
         best_moves = []
 
         for move in game.get_available_moves():
-            val = self.minimax(game.make_move(move), self.max_depth - 1, is_my_turn=False)
-            
+            val = self.minimax(
+                game.make_move(move), self.max_depth - 1, is_my_turn=False
+            )
+
             if val > best_val:
                 best_val = val
                 best_moves = [move]
@@ -90,7 +90,11 @@ class HumanPlayer(Player):
 
         while True:
             try:
-                choice = int(input(f"Twój ruch ({self.symbol}). Wybierz pole {available_human}: "))
+                choice = int(
+                    input(
+                        f"Twój ruch ({self.symbol}). Wybierz pole {available_human}: "
+                    )
+                )
                 move = choice - 1
                 if move in available:
                     return move

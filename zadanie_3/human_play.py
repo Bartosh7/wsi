@@ -16,10 +16,10 @@ def get_depth():
 def get_human_symbol():
     while True:
         choice = input("Czy chcesz zaczynać grę'? (t/n): ").strip().lower()
-        if choice in ('t', 'tak'):
-            return 'O'
-        if choice in ('n', 'nie'):
-            return 'X'
+        if choice in ("t", "tak"):
+            return "O"
+        if choice in ("n", "nie"):
+            return "X"
         print("Wpisz 't' (tak) lub 'n' (nie).")
 
 
@@ -31,12 +31,12 @@ def main():
     print("\nNumeracja pól na planszy:")
     print(" 1 | 2 | 3 \n---+---+---\n 4 | 5 | 6 \n---+---+---\n 7 | 8 | 9 \n")
 
-    if human_symbol == 'O':
-        player_o = HumanPlayer('O')
-        player_x = MinimaxPlayer('X', max_depth=depth)
+    if human_symbol == "O":
+        player_o = HumanPlayer("O")
+        player_x = MinimaxPlayer("X", max_depth=depth)
     else:
-        player_o = MinimaxPlayer('O', max_depth=depth)
-        player_x = HumanPlayer('X')
+        player_o = MinimaxPlayer("O", max_depth=depth)
+        player_x = HumanPlayer("X")
 
     play_game(player_o, player_x, verbose=True, delay=0)
 

@@ -3,8 +3,8 @@ from game import TicTacToe
 
 
 def play_game(player_o, player_x, verbose=True, delay=0.5):
-    game = TicTacToe(current_player='O')
-    players = {'O': player_o, 'X': player_x}
+    game = TicTacToe(current_player="O")
+    players = {"O": player_o, "X": player_x}
     turn = 1
 
     if verbose:
@@ -25,10 +25,10 @@ def play_game(player_o, player_x, verbose=True, delay=0.5):
         turn += 1
 
     winner = game.get_winner()
-    result = winner if winner is not None else 'DRAW'
+    result = winner if winner is not None else "DRAW"
 
     if verbose:
-        if result == 'DRAW':
+        if result == "DRAW":
             print("Wynik końcowy: REMIS!\n")
         else:
             print(f"Wynik końcowy: Wygrywa gracz {result}!\n")
