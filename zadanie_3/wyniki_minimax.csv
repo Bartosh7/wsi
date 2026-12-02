@@ -1,0 +1,11 @@
+test,d,O_W,O_R,O_P,X_W,X_R,X_P,W,R,P,wezly,czas
+Minimax vs Random,1,48,1,1,32,4,14,80,5,15,20.1,0.01
+Minimax vs Random,2,47,3,0,41,9,0,88,12,0,134.4,0.03
+Minimax vs Random,3,49,1,0,41,8,1,90,9,1,747.0,0.13
+Minimax vs Random,4,50,0,0,45,5,0,95,5,0,3627.8,0.66
+Minimax vs Random,9,50,0,0,38,12,0,88,12,0,309736.3,42.17
+Minimax vs Minimax(9),1,0,0,50,0,2,48,0,2,98,18.8,45.44
+Minimax vs Minimax(9),2,0,50,0,0,42,8,0,92,8,142.2,41.94
+Minimax vs Minimax(9),3,0,49,1,0,45,5,0,94,6,759.6,42.22
+Minimax vs Minimax(9),4,0,50,0,0,50,0,0,100,0,3669.9,42.7
+Minimax vs Minimax(9),9,0,50,0,0,50,0,0,100,0,309858.5,90.86
